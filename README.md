@@ -57,22 +57,27 @@ It rewrites your README, pull request or mail the same way.
 
 Installs human-reader with it.
 
-## human-reader: see how a text lands before anyone reads it
+## human-reader: a reader that reads like a person
 
-You wrote a README, and nobody installs it.
-human-reader reads it the way people do, one sentence at a time, and tells you where they got lost or left.
-It also shows the words where eyes get stuck.
+Most checkers count syllables and sentence lengths.
+human-reader does something else: it reads your text from top to bottom like a person, one sentence at a time, without knowing what comes next.
+
+Its eyes jump over short, familiar words and stay on rare ones, fitted to 84 real people in a reading study.
+It keeps questions in mind, looks back when something is unclear, and gets tired of dull lines.
+Five different readers go through the text, for example a beginner and a skimmer.
+
+Then it tells you whether the text reaches its goal, such as "would they install it" for a README or "does the user know what to do next" for a reply.
+It also shows the exact lines where readers got lost or left.
 
 ```text
 > read my README with the human-reader
 
   would they install it?  30%
-
   worst lines: the plugin table (15% clear)
   never answered: Does it work on my system?
 ```
 
-You can install it alone to check any text.
+Only the eyes were compared with real people. What it understands and feels comes from an AI, so treat the numbers as a hint.
 Needs Python and a GitHub login with Copilot.
 **Your text is sent to GitHub Copilot to be read**, so leave out passwords and private data.
 The eye-flow check runs offline.
