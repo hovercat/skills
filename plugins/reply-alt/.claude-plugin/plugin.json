@@ -1,7 +1,0 @@
-{
-  "name": "reply-alt",
-  "version": "0.3.0",
-  "license": "CC-BY-4.0",
-  "description": "Makes Claude check every answer with the human-reader before you see it.",
-  "dependencies": ["human-reader"]
-}

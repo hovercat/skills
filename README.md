@@ -1,10 +1,64 @@
-# skills: small plugins for Claude Code and Copilot
+# skills: small plugins that save you a step in Claude Code and Copilot
 
-[![tests](https://github.com/hovercat/skills/actions/workflows/test.yml/badge.svg)](https://github.com/hovercat/skills/actions/workflows/test.yml)
+## alt-c: copy the right part of an answer
 
-You press **Alt+C**, and the command from the last answer is in your clipboard.
-You press **Alt+E**, and a copy of your chat opens in a new panel.
-These plugins save you a step in Claude Code and Copilot, and you can install each one on its own.
+You asked how to undo a commit, and the answer has one command in a box.
+Press **Alt+C**, and the command is in your clipboard.
+
+```text
+> how do I undo my last git commit but keep the changes?
+
+  +-------------------------+
+  | git reset --soft HEAD~1 |
+  +-------------------------+
+
+> _   -._.- you press alt+c -._.-
+  alt-c: Copied: git reset --soft HEAD~1
+```
+
+Needs nothing else. Runs only on your machine.
+
+## alt-fork: ask a side question without losing your place
+
+You are in the middle of a task, and you want to ask what an index is.
+Press **Alt+E**, and a copy of your chat opens in a new panel.
+What you ask there never shows up in your original chat.
+
+```text
++- original ---------+- fork -------------+
+| > ok, add it       | > what is an index |
+|   Added. The login |   anyway?          |
+|   is fast now.     |   Like the index   |
+| > _                |   of a book: ...   |
++--------------------+--------------------+
+```
+
+Needs Terminator or Windows Terminal. Runs only on your machine.
+
+## rewrite-for-humans: answers you can act on
+
+Claude's answers often say what it did, not what you need to do.
+With rewrite-for-humans, Claude reads its own draft the way you would, and fixes it before you see it.
+It rewrites your README, pull request or mail the same way.
+
+```text
+> did you fix the login?
+
+  First draft: "I adjusted the handler and the tests."
+  Reader: 26% clear
+
+  Final answer: "Yes, the login works again. It logged people
+  out after 5 minutes, now it keeps them logged in. All tests
+  pass, you don't need to do anything."
+  Reader: 74% clear
+```
+
+The reader is a plugin of its own, **human-reader**.
+It reads a text one sentence at a time, tells you how clear it is, and shows the words where eyes get stuck.
+You can install it alone to check any text.
+
+Both need Python and a GitHub login with Copilot.
+**Your text is sent to GitHub Copilot to be read**, so leave out passwords and private data.
 
 ## Install
 
@@ -15,23 +69,5 @@ Type this into Claude Code, then answer `y`:
 /plugin install alt-c@hovercat-skills
 ```
 
-Replace `alt-c` with the plugin you want.
-
-## The plugins
-
-| Plugin | What you get | Works on |
-|---|---|---|
-| [alt-c](plugins/alt-c) | Alt+C copies the part of the last answer you want to paste. | Claude Code, Copilot CLI |
-| [alt-fork](plugins/alt-fork) | Alt+E opens a copy of your chat in a new terminal panel, so you can ask something else. | Terminator and Windows Terminal |
-| [human-reader](plugins/human-reader) | A simulated reader goes through a text, says how clear and appealing it is, and shows where eyes get stuck. | Claude Code, Copilot CLI; needs Python |
-| [reply-alt](plugins/reply-alt) | Makes Claude check every answer with the human-reader before you see it. | Claude Code; needs human-reader |
-
-`reply-alt` installs `human-reader` with it.
-Each plugin's own README lists exactly what it needs.
-
-## Cost and safety
-
-All of them are free and open source (CC-BY-4.0), and none needs an API key.
-`alt-c` and `alt-fork` run only on your machine.
-`human-reader` sends the text it checks to GitHub Copilot, so keep passwords and private data out of what it reads.
-The tests of all four plugins run on every push.
+Replace `alt-c` with `alt-fork`, `rewrite-for-humans` or `human-reader`.
+All are free and open source, and none needs an API key.

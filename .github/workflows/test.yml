@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04]
-        plugin: [alt-c, reply-alt, human-reader]
+        plugin: [alt-c, rewrite-for-humans, human-reader]
         include:
           - { os: ubuntu-24.04, plugin: alt-fork }
           - { os: windows-latest, plugin: alt-fork }

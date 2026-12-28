@@ -5,6 +5,6 @@
     { "name": "alt-fork", "source": "./plugins/alt-fork", "description": "Press Alt+E to fork your Claude Code or Copilot session into a new terminal panel" },
     { "name": "alt-c", "source": "./plugins/alt-c", "description": "Press Alt+C to copy the part of the last answer you want to paste" },
     { "name": "human-reader", "source": "./plugins/human-reader", "description": "A simulated human reader and an eye-flow check: is a text clear, appealing and does it reach its goal" },
-    { "name": "reply-alt", "source": "./plugins/reply-alt", "description": "Makes Claude check every answer with the human-reader before you see it" }
+    { "name": "rewrite-for-humans", "source": "./plugins/rewrite-for-humans", "description": "Rewrites texts and Claude's own answers so a human reader gets them: result first, plain words, one clear next step" }
   ]
 }
