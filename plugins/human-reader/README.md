@@ -1,48 +1,45 @@
-# eyes-alt: see which words slow your readers down
+# human-reader: a test reader for what you write and what Claude and Copilot answer
 
-[![tests](https://github.com/hovercat/eyes-alt/actions/workflows/test.yml/badge.svg)](https://github.com/hovercat/eyes-alt/actions/workflows/test.yml) [![safety](https://github.com/hovercat/eyes-alt/actions/workflows/safety.yml/badge.svg)](https://github.com/hovercat/eyes-alt/actions/workflows/safety.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/hovercat/eyes-alt/badge)](https://scorecard.dev/viewer/?uri=github.com/hovercat/eyes-alt)
+[![tests](https://github.com/hovercat/skills/actions/workflows/test.yml/badge.svg)](https://github.com/hovercat/skills/actions/workflows/test.yml)
 
-Some texts are hard work to read, and it's often just a few heavy words. eyes-alt simulates a reader's eyes and shows you which ones.
+Human-reader optimizes AI texts for human readers using eye-flow analysis and a cognitive model.
 
-For example, you wrote an invitation, and nobody answers. Ask Claude or Copilot to check it:
+AI answers can be long and hard to follow. With human-reader, a simulated reader goes through the draft before you do. The AI fixes what was unclear, and you get the better answer:
 
 ```text
-> check the flow of invite.md
+user@laptop:~/shop$ claude
 
-  "Participants are requested to submit their
-   documentation prior to Friday."
+> did you fix the login?
 
-  flow   what the eyes stop on
-  -0.4   Participants are requested · submit
-         · documentation · · Friday.
-         ^ eyes stuck on documentation
+  First draft:
+  "I adjusted the handler and the tests."
+  Reader: 26% clear
 
-  Better: "Please send us all your papers by Friday."
+  +---------------------------------------+
+  | Yes, the login works again. It logged |
+  | people out after 5 minutes, now it    |
+  | keeps them logged in. All tests pass, |
+  | you don't need to do anything.        |
+  +---------------------------------------+
+  Reader: 74% clear
 
-  +0.3   Please send · · your papers by ·
+> _
 ```
 
-Real eyes don't stop on every word. They jump over short ones they know well, and stay longer on rare ones. eyes-alt simulates that:
-
-- **`·`** is a word the eyes jumped over.
-- **Flow** goes from -1 (they get stuck) to 1 (they glide).
-- **"Eyes stuck on"** names the words to swap for easier ones.
-
-It takes a second, needs no account and works offline. Your AI only runs it and suggests better words.
+It also reads your READMEs, pull requests, mails or posts. It tells you if they are clear and appealing, and shows the lines where people get bored, get lost or leave.
 
 > [!IMPORTANT]
-> **Code and documentation are written by AI.** They were made with lots of care, using Claude Opus 5.6 and [reply-alt](https://github.com/hovercat/reply-alt).
+> **Code and documentation are written by AI.** They were made with lots of care, using Claude Opus 5.6 and human-reader itself.
 
 ## Install
 
-You need [uv](https://docs.astral.sh/uv/), a small tool that runs Python scripts. So far, eyes-alt is only tested on Linux.
-
 ### Claude Code
 
-Type this into the chat:
+Type this into the Claude Code chat:
 
 ```
-/plugin install eyes-alt --marketplace hovercat/eyes-alt
+/plugin marketplace add hovercat/skills
+/plugin install human-reader@hovercat-skills
 ```
 
 Answer `y`, then press Enter.
@@ -52,40 +49,89 @@ Answer `y`, then press Enter.
 Run this in your terminal:
 
 ```
-copilot plugin marketplace add hovercat/eyes-alt
-copilot plugin install eyes-alt@eyes-alt
+copilot plugin marketplace add hovercat/skills
+copilot plugin install human-reader@hovercat-skills
+python3 ~/.copilot/installed-plugins/hovercat-skills/human-reader/copilot/copilot_keys.py install
 ```
 
-### Without AI
+The last line is for Alt+M: Copilot's keys can't be changed, so a small program in front of `copilot` catches it. It also shows the current model in Copilot's status line.
 
-Download this repo and run `./eyes.py invite.md` in its folder.
+### What it needs
 
-## Can I trust it?
+So far it's only tested on Linux. It needs two things:
 
-It was compared with the eyes of 84 real people who read English texts. Half of the texts were used to build it, the other half to test it:
+- [uv](https://docs.astral.sh/uv/), a small tool that runs Python scripts
+- a GitHub login with Copilot, for example through the [gh](https://cli.github.com) tool. No API key needed.
 
-- People jump over 45% of the words, eyes-alt over 44%.
-- How long the eyes stay on each word fits well too (correlation 0.87, where 1 is perfect).
+To check READMEs you also need Firefox.
 
-What it can't do:
+**Your text is sent to GitHub Copilot**, or to TypeSafe if you choose Jev. When answers are checked, your last message and the answer before it are sent too, without pasted text. Leave out passwords and private data.
 
-- **It knows only English and German.** It was compared with people reading English. For German it uses German words, but nobody has checked it against real eyes.
-- **It doesn't know if your text is true, clear or interesting.** For that, there is [reply-alt](https://github.com/hovercat/reply-alt).
-- **It misses long, nested sentences** made of short words.
-- **It doesn't know your readers.** Programmers know "git" better than it thinks.
+## Use it
 
-All numbers, sources and weak spots are in [STUDY.md](STUDY.md).
+Ask Claude or Copilot: "Read this with the human reader." It works in English and German, for:
+
+- **READMEs:** Would people install it?
+- **Pull requests:** Does a reviewer know what changes, why, and if it was tested?
+- **Any other text**, like a mail. Say who reads it and what should happen: "My landlord should fix the heating this week."
+
+You get a score for that goal, how appealing and how clear the text is, and the weak lines. The AI fixes them and checks again.
+
+The score is a hint, not a promise that your landlord calls back.
+
+To have every answer checked, put the line below into `~/.claude/CLAUDE.md` for Claude, or `~/.copilot/copilot-instructions.md` for Copilot:
+
+```
+Check almost every reply with the human-reader skill.
+```
+
+## Write a README from your chats
+
+Ask: "Write a README with the human reader." It goes through all your Claude and Copilot chats in that folder first, to find out what matters. Only what helps the reader ends up in the README.
+
+## Tell it who you are
+
+A beginner stumbles over other things than an expert. Without your help, the reader is just someone with little time. Describe yourself in one or two sentences, and it reads like you:
+
+```
+mkdir -p ~/.config/human-reader
+echo "Nurse, new to programming, on a Mac. Wants every step explained." > ~/.config/human-reader/me
+```
+
+This description is sent along with the text, so write only what you want to share.
+
+## Switch the model
+
+Press **Alt+M** to switch to the next model. The current one is shown below the prompt.
+
+1. Microsoft (Copilot), the default
+2. GPT-6 Luna (Copilot), a bit slower
+3. Jev (TypeSafe), the fastest. It needs an API key from [TypeSafe](https://typesafe.ai): put `export TYPESAFE_API_KEY=your-key` into your `~/.zshrc` or `~/.bashrc`.
+
+## Only the eyes
+
+The eye-flow check is part of it. It shows which words the eyes jump over and where they get stuck. It needs no key, and your text stays on your computer. Ask: "Check the flow of this text." Or run `./eyes.py invite.md` in this folder.
+
+To make every answer of Claude go through the reader on its own, install [reply-alt](../reply-alt) too.
+
+## How it reads
+
+Like a person, one sentence at a time, without knowing what comes next. Its eyes jump over about 4 of 10 words, like those of 84 real people in a [reading study](https://osf.io/sjefs/), and it notices when they get stuck on heavy words. It has questions in mind, looks back when something is unclear, and gets tired of dull lines until it skims or leaves.
+
+Only the eyes were compared with real people. What it understands and feels comes from an AI. The percentage is a hint: how likely you know what happened and what to do next.
+
+For answers in a chat, it also knows your last message and says whether the answer fits it. In a test with 24 real answers from Claude, it always told the right message from a wrong one.
+
+Every answer gets one file in `~/aiprojects/readme-human-reader/replies/`, with all its drafts, notes on them, where the eyes stop, and what changed up to the answer you got. In Claude Code, the answer you got is added as soon as it is sent. In Copilot, it is added with the next check in the same chat, or when you run `drafts.py`.
 
 ## Is it safe?
 
-- **It reads** only the file you give it.
-- **It sends** nothing. Only the first start downloads the word list. Claude or Copilot see your text, as always when you ask them about it.
-- **It changes** nothing.
+- **It reads** the text you check, your last messages, and how you described yourself. For a README also your old chats in that folder.
+- **It sends** them to GitHub Copilot, or to TypeSafe if you choose Jev. Nowhere else.
+- **It writes** the notes about each check into `~/aiprojects/readme-human-reader/`, and your chosen model into `~/.config/human-reader/`.
 
 On every change, GitHub runs the tests, looks for passwords and keys in all commits, and checks the code for known kinds of security holes. The badges at the top show the result. The [OpenSSF Scorecard](https://scorecard.dev) is an outside check: it rates from 0 to 10 how carefully a project is run. None of this is a guarantee, so feel free to read the code. Found a hole? See [SECURITY.md](SECURITY.md).
 
 ## License
 
 [CC BY 4.0](LICENSE): use, change and share it, also commercially, as long as you credit hovercat.
-
-`words.csv` and `sentences.csv` are averages we made from the [Provo Corpus](https://osf.io/sjefs/) by Steven G. Luke and Kiel Christianson, also [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit them for the data.

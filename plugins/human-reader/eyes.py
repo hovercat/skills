@@ -6,7 +6,6 @@
 """Where do a reader's eyes glide through a text, and on which words do they get stuck?
 
 Fitted to 84 real people (Provo Corpus). Works offline: no AI, no key. Usage: eyes.py FILE [--seed N]
-The same file is in the human-reader skill. Change it in eyes-alt, then copy it there.
 """
 
 import argparse

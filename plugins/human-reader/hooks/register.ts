@@ -15,7 +15,7 @@ async function current($: EngineInterface, names: string[]) {
 
 export async function show($: EngineInterface) {
   const all = await minds($)
-  $.ui.status(all[await current($, Object.keys(all))]) // drawn as "reply-alt: …"
+  $.ui.status(all[await current($, Object.keys(all))]) // drawn as "human-reader: …"
 }
 
 export async function next($: EngineInterface) {

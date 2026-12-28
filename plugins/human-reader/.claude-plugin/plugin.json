@@ -1,1 +1,7 @@
-{ "name": "eyes-alt", "version": "0.1.0", "license": "CC-BY-4.0", "description": "Shows where a reader's eyes glide through a text and on which words they get stuck", "skills": ["./"] }
+{
+  "name": "human-reader",
+  "version": "0.3.0",
+  "license": "CC-BY-4.0",
+  "description": "A simulated human reader and an eye-flow check that tell you whether a text is clear, appealing and reaches its goal.",
+  "skills": ["./"]
+}

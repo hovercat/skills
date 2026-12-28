@@ -1,6 +1,6 @@
 # Want to help?
 
-**Found a bug or have an idea?** [Open an issue](https://github.com/hovercat/eyes-alt/issues/new/choose). For a security hole, see [SECURITY.md](SECURITY.md) instead.
+**Found a bug or have an idea?** [Open an issue](https://github.com/hovercat/skills/issues/new/choose). For a security hole, see [SECURITY.md](SECURITY.md) instead.
 
 **Want to change something yourself?** For anything bigger, open an issue first, so you don't work for nothing. Then send a pull request:
 
