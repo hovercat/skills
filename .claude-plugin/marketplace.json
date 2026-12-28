@@ -1,0 +1,10 @@
+{
+  "name": "hovercat-skills",
+  "owner": { "name": "hovercat" },
+  "plugins": [
+    { "name": "alt-fork", "source": "./plugins/alt-fork", "description": "Press Alt+E to fork your Claude Code or Copilot session into a new terminal panel" },
+    { "name": "alt-c", "source": "./plugins/alt-c", "description": "Press Alt+C to copy the part of the last answer you want to paste" },
+    { "name": "reply-alt", "source": "./plugins/reply-alt", "description": "Optimizes AI texts for human readers using eye-flow analysis and a cognitive model" },
+    { "name": "eyes-alt", "source": "./plugins/eyes-alt", "description": "Shows where a reader's eyes glide through a text and on which words they get stuck" }
+  ]
+}
