@@ -1,0 +1,51 @@
+name: tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  marketplace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - run: npm install -g @anthropic-ai/claude-code@2.1.358 # zizmor: ignore[adhoc-packages]
+      - run: claude plugin validate .
+  plugin:
+    name: ${{ matrix.plugin }} (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        plugin: [alt-c, reply-alt]
+        include:
+          - { os: ubuntu-24.04, plugin: alt-fork }
+          - { os: windows-latest, plugin: alt-fork }
+          - { os: ubuntu-24.04, plugin: eyes-alt }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: plugins/${{ matrix.plugin }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - run: npm install -g @anthropic-ai/claude-code@2.1.358 # zizmor: ignore[adhoc-packages]
+        if: matrix.plugin != 'eyes-alt'
+      - run: claude plugin validate .
+        if: matrix.plugin != 'eyes-alt'
+      - run: claude plugin test .
+        if: matrix.plugin != 'eyes-alt'
+      - run: python3 -m compileall -q .
+        if: matrix.plugin != 'eyes-alt' && runner.os == 'Linux' # the Copilot part is for Linux
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        if: matrix.plugin == 'alt-fork' && runner.os == 'Windows'
+        with: { node-version: 24 }
+      - run: node hooks/powershell.check.mjs
+        if: matrix.plugin == 'alt-fork' && runner.os == 'Windows'
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: matrix.plugin == 'eyes-alt'
+      - run: ./test_eyes.py
+        if: matrix.plugin == 'eyes-alt'
+      - run: ./eyes.py README.md
+        if: matrix.plugin == 'eyes-alt'
