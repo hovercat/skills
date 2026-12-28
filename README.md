@@ -26,10 +26,12 @@ What you ask there never shows up in your original chat.
 
 ```text
 +- original ---------+- fork -------------+
-| > ok, add it       | > what is an index |
-|   Added. The login |   anyway?          |
-|   is fast now.     |   Like the index   |
-| > _                |   of a book: ...   |
+| > ok, add it       | > ok, add it       |
+|   Added. The login |   Added. The login |
+|   is fast now.     |   is fast now.     |
+| > _   [ALT+E]      | > what is an index?|
+|                    |   Like the index   |
+|                    |   of a book: ...   |
 +--------------------+--------------------+
 ```
 
@@ -53,12 +55,27 @@ It rewrites your README, pull request or mail the same way.
   Reader: 74% clear
 ```
 
-The reader is a plugin of its own, **human-reader**.
-It reads a text one sentence at a time, tells you how clear it is, and shows the words where eyes get stuck.
-You can install it alone to check any text.
+Installs human-reader with it.
 
-Both need Python and a GitHub login with Copilot.
+## human-reader: see how a text lands before anyone reads it
+
+You wrote a README, and nobody installs it.
+human-reader reads it the way people do, one sentence at a time, and tells you where they got lost or left.
+It also shows the words where eyes get stuck.
+
+```text
+> read my README with the human-reader
+
+  would they install it?  30%
+
+  worst lines: the plugin table (15% clear)
+  never answered: Does it work on my system?
+```
+
+You can install it alone to check any text.
+Needs Python and a GitHub login with Copilot.
 **Your text is sent to GitHub Copilot to be read**, so leave out passwords and private data.
+The eye-flow check runs offline.
 
 ## Install
 
@@ -69,5 +86,5 @@ Type this into Claude Code, then answer `y`:
 /plugin install alt-c@hovercat-skills
 ```
 
-Replace `alt-c` with `alt-fork`, `rewrite-for-humans` or `human-reader`.
+Replace `alt-c` with `alt-fork`, `human-reader` or `rewrite-for-humans`.
 All are free and open source, and none needs an API key.
