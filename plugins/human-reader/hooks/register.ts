@@ -1,6 +1,6 @@
 import type { EngineInterface, Register } from 'claude-code'
 
-// Alt+M switches which model reads. The choice is one small file, so it counts for every session and for reader.py.
+// Alt+M switches which model reads, Alt+R turns the reader on or off. The choice is one small file, so it counts for every session and for reader.py.
 const chosenFile = async ($: EngineInterface) => `${await $.env.get('HOME')}/.config/human-reader/model`
 
 async function minds($: EngineInterface): Promise<Record<string, string>> {
@@ -13,9 +13,23 @@ async function current($: EngineInterface, names: string[]) {
   return names.includes(chosen) ? chosen : names[0]!
 }
 
+// Alt+R switches the reader off and on. Off is one small file, so rewrite-for-humans' hook can check it too.
+const offFile = async ($: EngineInterface) => `${await $.env.get('HOME')}/.config/human-reader/off`
+const isOn = async ($: EngineInterface) => !(await $.fs.exists(await offFile($)))
+
 export async function show($: EngineInterface) {
   const all = await minds($)
-  $.ui.status(all[await current($, Object.keys(all))]) // drawn as "human-reader: …"
+  const model = all[await current($, Object.keys(all))]
+  $.ui.status(`${model} (Alt+M) · ${(await isOn($)) ? 'on' : 'off'} (Alt+R)`) // drawn as "human-reader: …"
+}
+
+export async function toggle($: EngineInterface) {
+  const file = await offFile($)
+  const wasOn = await isOn($)
+  if (wasOn) await $.fs.write(file, 'off\n')
+  else await $.fs.remove(file)
+  await show($)
+  return wasOn ? 'Reader is off for this and every session' : 'Reader is on'
 }
 
 export async function next($: EngineInterface) {
@@ -43,8 +57,14 @@ export const register: Register = on => {
   })
   on('turn.complete', ($, e, following) => {
     // Not awaited: the reply should not wait for it. Subagents (agentId) don't answer the user.
-    if (!e.agentId && e.reason === 'answer') void addSent($).catch(() => {})
+    if (!e.agentId && e.reason === 'answer') void isOn($).then(active => { if (active) return addSent($) }).catch(() => {})
     return following(e)
+  })
+  on('ui.key', { component: 'Prompt', key: 'r', meta: true }, $ => {
+    void toggle($)
+      .catch(error => `Switching the reader on or off failed: ${error}`)
+      .then(message => $.ui.toast(message))
+    return {}
   })
   on('ui.key', { component: 'Prompt', key: 'm', meta: true }, $ => {
     // Not awaited: a key hook has 50 ms.

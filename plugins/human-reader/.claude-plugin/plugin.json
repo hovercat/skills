@@ -1,6 +1,6 @@
 {
   "name": "human-reader",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "CC-BY-4.0",
   "description": "A simulated human reader and an eye-flow check that tell you whether a text is clear, appealing and reaches its goal.",
   "skills": ["./"]

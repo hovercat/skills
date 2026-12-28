@@ -100,6 +100,11 @@ echo "Nurse, new to programming, on a Mac. Wants every step explained." > ~/.con
 
 This description is sent along with the text, so write only what you want to share.
 
+## Turn the reader off and on
+
+Press **Alt+R** to turn the reader off for Claude's replies, and again to turn it on. The status line below the prompt shows `on` or `off`.
+The choice is the file `~/.config/human-reader/off`, so it counts for every session until you press Alt+R again.
+
 ## Switch the model
 
 Press **Alt+M** to switch to the next model. The current one is shown below the prompt.
