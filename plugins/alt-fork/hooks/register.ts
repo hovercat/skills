@@ -156,7 +156,10 @@ async function openWindowsTerminal($: EngineInterface, where: Side, { folder, nu
   // Encoded, because Windows Terminal would cut the command at each ";". NoExit keeps the panel open afterwards.
   const bytes = new Uint8Array(Uint16Array.from(claude, (_, i) => claude.charCodeAt(i)).buffer)
   const shell = [isNew ? 'pwsh.exe' : 'powershell.exe', '-NoLogo', '-NoExit', '-EncodedCommand', bytes.toBase64()]
-  return $.process.run(['wt.exe', '-w', '0', 'split-pane', WINDOWS_TERMINAL[where], '--title', name.replaceAll(';', '\\;'), ...shell])
+  // wt.exe is an app execution alias; the engine's own PATH lookup does not find it, the full path does.
+  const apps = await $.env.get('LOCALAPPDATA')
+  const wt = apps ? `${apps}\\Microsoft\\WindowsApps\\wt.exe` : 'wt.exe'
+  return $.process.run([wt, '-w', '0', 'split-pane', WINDOWS_TERMINAL[where], '--title', name.replaceAll(';', '\\;'), ...shell])
 }
 
 async function copyInstead($: EngineInterface, terminal: string, command: string) {
