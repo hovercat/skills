@@ -1,6 +1,6 @@
 # skills: small plugins that save you a step in Claude Code and Copilot
 
-Four plugins: copy the right part of an answer, fork a chat, read a text like a person, and rewrite answers so you can act on them. Install each one on its own.
+Four small plugins, each saving you a step. Copy the part of an answer you need. Fork a chat. See how a text reads. Get answers you can act on. Install only the ones you want.
 
 ## alt-c: copy the right part of an answer
 
