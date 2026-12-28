@@ -78,8 +78,8 @@ It also shows the exact lines where readers got lost or left.
 ```
 
 Only the eyes were compared with real people. What it understands and feels comes from an AI, so treat the numbers as a hint.
-Needs Python and a GitHub login with Copilot.
-**Your text is sent to GitHub Copilot to be read**, so leave out passwords and private data.
+Needs Python, and either a GitHub login with Copilot or, as the alternative, a TypeSafe API key to use Jev.
+**Your text is sent to GitHub Copilot, or to TypeSafe if you choose Jev, to be read**, so leave out passwords and private data.
 The eye-flow check runs offline.
 
 ## Install
