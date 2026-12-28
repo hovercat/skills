@@ -1,0 +1,12 @@
+{
+  "name": "reply-alt",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "description": "Reply-alt optimizes AI texts for human readers using eye-flow analysis and a cognitive model.",
+  "skills": [
+    "./"
+  ],
+  "dependencies": [
+    "eyes-alt"
+  ]
+}
